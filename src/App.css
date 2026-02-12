@@ -22,11 +22,11 @@
   flex-wrap: wrap;
 }
 
-.board-header h1 {
-  font-size: clamp(2rem, 3vw, 2.75rem);
+.board-logo {
+  width: min(240px, 70vw);
+  height: auto;
+  display: block;
   margin: 0 0 6px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .board-header p {

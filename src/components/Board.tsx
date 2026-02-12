@@ -45,8 +45,7 @@ const Board = ({
     <section className="board">
       <div className="board-header">
         <div>
-          <h1>Task board</h1>
-          <p>Organize your work with lists and cards.</p>
+          <img className="board-logo" src="/logo.png" alt="Task board" />
         </div>
         <div className="board-actions">
           {isAddingList ? (
