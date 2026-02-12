@@ -1,0 +1,268 @@
+.app {
+  min-height: 100vh;
+  padding: 32px;
+  color: var(--text-strong);
+  display: flex;
+  justify-content: center;
+}
+
+.board {
+  width: min(1200px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeUp 600ms ease;
+}
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.board-header h1 {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  margin: 0 0 6px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.board-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.board-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.list-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.list-column {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  min-height: 420px;
+}
+
+.list-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.list-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.list-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.list-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.card-item {
+  background: var(--surface-raised);
+  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: cardPop 400ms ease;
+}
+
+.card-title {
+  background: none;
+  border: none;
+  color: var(--text-strong);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  font-weight: 600;
+}
+
+.card-meta {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.card-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.list-footer {
+  margin-top: auto;
+}
+
+.add-button {
+  background: var(--accent);
+  color: var(--text-strong);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+  box-shadow: 0 10px 20px rgba(27, 178, 163, 0.25);
+}
+
+.add-button.ghost {
+  background: transparent;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+  box-shadow: none;
+}
+
+.add-button:hover {
+  transform: translateY(-1px);
+}
+
+.inline-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+input,
+textarea {
+  background: var(--surface-inset);
+  border: 1px solid var(--border-strong);
+  color: var(--text-strong);
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-family: inherit;
+}
+
+button {
+  background: var(--surface-inset);
+  border: 1px solid var(--border-strong);
+  color: var(--text-strong);
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+
+button:hover {
+  border-color: var(--accent-soft);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.danger {
+  background: rgba(255, 97, 100, 0.15);
+  border-color: rgba(255, 97, 100, 0.5);
+  color: #ffb3b5;
+}
+
+.empty-state {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 12, 16, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 20;
+}
+
+.modal {
+  width: min(520px, 100%);
+  background: var(--surface);
+  border-radius: 18px;
+  border: 1px solid var(--border-strong);
+  padding: 20px;
+  box-shadow: var(--shadow-strong);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardPop {
+  from {
+    transform: scale(0.98);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 720px) {
+  .app {
+    padding: 20px;
+  }
+
+  .board-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
